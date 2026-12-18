@@ -25,8 +25,40 @@ Evaluated on all 48 half-hour records of the [MIT-BIH Arrhythmia Database](https
 Full per-record table: [results/results.md](results/results.md)
 
 ## Where it fails, and why
+The detector is nearly perfect on most records: 12 of the 48 have no errors at all. Most errors come from a few difficult records: three records (207, 108, 114) cause 859 of the 973 false detections, and three (114, 203, 201) cause 282 of the 478 missed beats.
 
-*(Write this after looking at your 3 worst records with `scripts/plot_record.py <record> errors`. Typical causes: heavy noise and electrode motion in record 105, very large T-waves or wide abnormal beats in records 108 and 203, sudden amplitude changes. Explain what the algorithm "sees" in those cases. This section is what shows real understanding.)*
+| Record | Errors | What goes wrong |
+|---|---|---|
+| 207 | 387 false detections | Stretches of fast, abnormal waves with no beat annotations (the record contains ventricular flutter). The detector fires on these waves. |
+| 108 | 305 false detections | Each beat is counted twice: a small energy bump just before each QRS crosses the threshold. |
+| 114 | 167 false, 153 missed | The wrong ECG lead is analysed (this record stores its leads in reverse order), and in that lead the QRS is small. |
+| 203 | 77 missed, 19 false | Heavy noise, and beats that vary strongly in size and shape. |
+| 201 | 52 missed | Irregular rhythm and beats of varying shape. |
+
+### Record 207: no beats annotated, but the detector fires
+![Record 207](figures/record_207_33s.png)
+
+Up to about 40 s the detector works. After that the ECG turns into fast, regular waves that the cardiologists did not annotate as individual beats. To the detector these waves look like QRS complexes: they are steep, and their energy bumps clear the threshold, so every one is counted (red crosses).
+
+### Record 108: every beat counted twice
+![Record 108](figures/record_108_0s.png)
+
+In the middle panel, each large energy hill has a small shoulder about 0.2 s before it. The threshold in this record is low (about 10), and the shoulders (about 15) cross it. They are also more than 200 ms before the real beat, so the refractory period does not filter them out. Each beat is detected twice, once at the shoulder and once at the QRS. The T-wave check only looks *after* a beat, so it cannot catch a bump that comes *before* one.
+
+### Record 114: a small QRS in the wrong lead
+![Record 114](figures/record_114_0s.png)
+
+In this record the two leads are stored in the opposite order, so channel 0 is lead V5 instead of MLII. In this lead the QRS energy peaks are only about 10, compared with 60–1000 in the other records. Small bumps after each beat come close to the threshold and sometimes cross it (red crosses).
+
+### Record 203: noise and very different beat sizes
+![Record 203](figures/record_203_5s.png)
+
+The first seconds are very noisy, and the beats vary widely: energy peaks range from about 200 to 1000. The large beats push the adaptive threshold up, so a small, differently shaped beat at about 10.7 s stays below it and is missed (red square).
+
+### Possible improvements
+- Select the MLII lead by name instead of position (fixes record 114).
+- Add a check for bumps shortly *before* a beat, similar to the T-wave check (record 108).
+- Detect and skip stretches of flutter or heavy noise instead of forcing beat decisions there (records 207 and 203).
 
 ## How it works
 
