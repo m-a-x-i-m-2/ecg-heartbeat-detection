@@ -11,6 +11,8 @@
 ## Results
 
 Evaluated on all 48 half-hour records of the [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) (about 110,000 annotated beats), against cardiologist annotations with a ±150 ms matching tolerance.
+
+
 The database's 48 records are not numbered 1–48: records 100–124 were chosen at random from routine hospital recordings, and records 200–234 were selected because they contain rare or difficult arrhythmias (gaps in the numbering are part of the original database). 
 
 | Metric | Value |
