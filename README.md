@@ -24,6 +24,8 @@ The database's 48 records are not numbered 1–48: records 100–124 were chosen
 ![Per-record results](figures/per_record.png)
 
 The chart shows sensitivity (blue) and positive predictivity (orange) for each record; the dashed line marks 99%.
+
+
 Full per-record table: [results/results.md](results/results.md)
 
 
