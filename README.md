@@ -1,10 +1,8 @@
 # ECG Heartbeat Detection with Pan–Tompkins
 
-![tests](https://github.com/m-a-x-i-m-2/ecg-heartbeat-detection/actions/workflows/tests.yml/badge.svg)
 
 > **Detects heartbeats in all 48 MIT-BIH Arrhythmia recordings with 99.56 % sensitivity and 99.12 % positive predictivity**, using a Python implementation of the Pan–Tompkins algorithm.
->
->
+
 
 ![Pan-Tompkins pipeline on MIT-BIH record 100](figures/hero_pipeline.png)
 
@@ -25,8 +23,9 @@ The database's 48 records are not numbered 1–48: records 100–124 were chosen
 
 ![Per-record results](figures/per_record.png)
 
-Full per-record table: [results/results.md](results/results.md)
 The chart shows sensitivity (blue) and positive predictivity (orange) for each record; the dashed line marks 99%.
+Full per-record table: [results/results.md](results/results.md)
+
 
 ## Where it fails, and why
 The detector is nearly perfect on most records: 12 of the 48 have no errors at all. Most errors come from a few difficult records: three records (207, 108, 114) cause 859 of the 973 false detections, and three (114, 203, 201) cause 282 of the 478 missed beats.
@@ -97,6 +96,10 @@ scripts/            reproduce all results and figures
 tests/              unit tests on synthetic ECG
 results/            per-record results table
 ```
+
+## Note on AI use
+
+This project was built with help from Claude Opus 5.5, an AI assistant by Anthropic, which wrote much of the code and helped draft this README. I ran the evaluation, inspected the failure cases and checked the results.
 
 ## References
 
