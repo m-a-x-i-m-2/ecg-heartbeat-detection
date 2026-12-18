@@ -11,6 +11,7 @@
 ## Results
 
 Evaluated on all 48 half-hour records of the [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) (about 110,000 annotated beats), against cardiologist annotations with a ±150 ms matching tolerance.
+The database's 48 records are not numbered 1–48: records 100–124 were chosen at random from routine hospital recordings, and records 200–234 were selected because they contain rare or difficult arrhythmias (gaps in the numbering are part of the original database). 
 
 | Metric | Value |
 |---|---|
@@ -23,6 +24,7 @@ Evaluated on all 48 half-hour records of the [MIT-BIH Arrhythmia Database](https
 ![Per-record results](figures/per_record.png)
 
 Full per-record table: [results/results.md](results/results.md)
+The chart shows sensitivity (blue) and positive predictivity (orange) for each record; the dashed line marks 99%.
 
 ## Where it fails, and why
 The detector is nearly perfect on most records: 12 of the 48 have no errors at all. Most errors come from a few difficult records: three records (207, 108, 114) cause 859 of the 973 false detections, and three (114, 203, 201) cause 282 of the 478 missed beats.
