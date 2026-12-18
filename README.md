@@ -2,9 +2,9 @@
 
 ![tests](https://github.com/m-a-x-i-m-2/ecg-heartbeat-detection/actions/workflows/tests.yml/badge.svg)
 
-> **Detects heartbeats in all 48 MIT-BIH Arrhythmia recordings with XX.XX % sensitivity and XX.XX % positive predictivity**, using a from-scratch Python implementation of the Pan–Tompkins algorithm.
+> **Detects heartbeats in all 48 MIT-BIH Arrhythmia recordings with 99.56 % sensitivity and 99.12 % positive predictivity**, using a Python implementation of the Pan–Tompkins algorithm.
 >
-> *(Replace the XX values with the TOTAL line printed by `scripts/run_all.py`.)*
+>
 
 ![Pan-Tompkins pipeline on MIT-BIH record 100](figures/hero_pipeline.png)
 
