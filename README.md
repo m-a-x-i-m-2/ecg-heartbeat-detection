@@ -59,10 +59,6 @@ In this record the two leads are stored in the opposite order, so channel 0 is l
 
 The first seconds are very noisy, and the beats vary widely: energy peaks range from about 200 to 1000. The large beats push the adaptive threshold up, so a small, differently shaped beat at about 10.7 s stays below it and is missed (red square).
 
-### Possible improvements
-- Select the MLII lead by name instead of position (fixes record 114).
-- Add a check for bumps shortly *before* a beat, similar to the T-wave check (record 108).
-- Detect and skip stretches of flutter or heavy noise instead of forcing beat decisions there (records 207 and 203).
 
 ## How it works
 
